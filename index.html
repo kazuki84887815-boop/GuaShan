@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>樂在學習‧愛在教育 - 瓜山國小計畫成果</title>
+  
+  <!-- 載入 Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans TC"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            sponsor: {
+              50: '#fdf8f6',
+              100: '#f2e8e5',
+              500: '#d97757', // 企業溫暖橘紅色調
+              600: '#c25a3a',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  
+  <!-- 載入 Google 字體 -->
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+  
+  <!-- 載入 FontAwesome 圖標庫 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- 載入 React 核心函式庫 -->
+  <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+  
+  <!-- 載入 Babel 編譯器 -->
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <style>
+    /* 自訂捲軸與小動畫 */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    
+    .fade-in-up {
+      animation: fadeInUp 0.8s ease-out forwards;
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    
+    @keyframes fadeInUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="antialiased text-slate-800 bg-slate-50">
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useState, useEffect } = React;
+
+    const App = () => {
+      const [activeTab, setActiveTab] = useState('teaching');
+      const [isScrolled, setIsScrolled] = useState(false);
+      const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+      // --- 照片彈出視窗(Modal)的狀態管理 ---
+      const [isModalOpen, setIsModalOpen] = useState(false);
+      const [modalImages, setModalImages] = useState([]);
+      const [currentImageIndex, setCurrentImageIndex] = useState(0);
+
+      const openModal = (images) => {
+        setModalImages(images);
+        setCurrentImageIndex(0);
+        setIsModalOpen(true);
+        document.body.style.overflow = 'hidden'; // 鎖定背景滾動
+      };
+
+      const closeModal = () => {
+        setIsModalOpen(false);
+        document.body.style.overflow = 'auto'; // 恢復背景滾動
+      };
+
+      // --- 創意成果專屬彈出視窗(Creative Modal)狀態管理 ---
+      const [isCreativeModalOpen, setCreativeModalOpen] = useState(false);
+
+      const openCreativeModal = () => {
+        setCreativeModalOpen(true);
+        document.body.style.overflow = 'hidden';
+      };
+
+      const closeCreativeModal = () => {
+        setCreativeModalOpen(false);
+        document.body.style.overflow = 'auto';
+      };
+      // ------------------------------------------
+
+      useEffect(() => {
+        const handleScroll = () => {
+          setIsScrolled(window.scrollY > 20);
+        };
+        window.addEventListener('scroll', handleScroll);
+        return () => window.removeEventListener('scroll', handleScroll);
+      }, []);
+
+      const navLinks = [
+        { name: '計畫總覽', href: '#hero' },
+        { name: '計畫源起', href: '#origin' },
+        { name: '實施項目', href: '#items' },
+        { name: '成效與展示', href: '#details' },
+        { name: '感謝有你', href: '#thanks' },
+        { name: '未來發展', href: '#future' }
+      ];
+
+      return (
+        <div className="min-h-screen font-sans">
+          {/* Navigation */}
+          <nav className={`fixed w-full top-0 z-50 transition-all duration-300 ${isScrolled ? 'bg-white/95 backdrop-blur-md shadow-md py-2' : 'bg-transparent py-4'}`}>
+            <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div className="flex justify-between items-center h-12">
+                <div className="flex items-center gap-3">
+                  <div className={`w-10 h-10 rounded-full flex items-center justify-center font-bold text-lg shadow-lg transition-colors ${isScrolled ? 'bg-amber-500 text-white' : 'bg-white/80 backdrop-blur-md border border-white/50 text-amber-600'}`}>
+                    瓜
+                  </div>
+                  <span className={`font-bold text-xl tracking-wide transition-colors ${isScrolled ? 'text-slate-800' : 'text-slate-900 drop-shadow-[0_0_8px_rgba(255,255,255,0.8)]'}`}>
+                    新北市瓜山國小
+                  </span>
+                </div>
+                <div className="hidden md:flex space-x-8 text-sm font-semibold">
+                  {navLinks.map((link) => (
+                    <a key={link.name} href={link.href} className={`transition-colors hover:text-amber-600 ${isScrolled ? 'text-slate-600' : 'text-slate-900 drop-shadow-[0_0_8px_rgba(255,255,255,0.8)]'}`}>
+                      {link.name}
+                    </a>
+                  ))}
+                </div>
+                <div className="md:hidden flex items-center">
+                  <button onClick={() => setMobileMenuOpen(!mobileMenuOpen)} className={`text-2xl transition-colors ${isScrolled ? 'text-slate-800' : 'text-slate-900 drop-shadow-[0_0_8px_rgba(255,255,255,0.8)]'}`}>
+                    <i className={`fas ${mobileMenuOpen ? 'fa-times' : 'fa-bars'}`}></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+            {mobileMenuOpen && (
+              <div className="md:hidden absolute top-full left-0 w-full bg-white shadow-xl border-t border-slate-100 py-4 px-4 flex flex-col gap-4 z-50">
+                {navLinks.map((link) => (
+                  <a key={link.name} href={link.href} onClick={() => setMobileMenuOpen(false)} className="block text-slate-700 font-medium hover:text-amber-600 hover:bg-amber-50 px-4 py-2 rounded-lg transition-colors">
+                    {link.name}
+                  </a>
+                ))}
+              </div>
+            )}
+          </nav>
+
+          {/* Hero Section */}
+          <section id="hero" className="relative bg-slate-50 text-slate-900 pt-32 pb-24 lg:pt-48 lg:pb-32 overflow-hidden">
+            <div className="absolute inset-0 z-0">
+              <img src="https://drive.google.com/thumbnail?id=1Pz2NjXODxkvVew83fj5VHpe0Bll-tViV&sz=w2000" alt="瓜山國小校園風景" className="w-full h-full object-cover saturate-110 sepia-[.15]" />
+              <div className="absolute inset-0 bg-gradient-to-br from-amber-200/30 to-orange-300/20"></div>
+            </div>
+            <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center fade-in-up">
+              <span className="inline-flex items-center gap-2 py-1.5 px-4 rounded-full bg-white/90 backdrop-blur-md text-sm font-bold tracking-wider mb-8 border border-white/80 shadow-sm text-slate-800">
+                <i className="fas fa-award text-amber-600"></i> 114學年度 專案執行成果
+              </span>
+              <h1 className="text-5xl lg:text-7xl font-black tracking-tight mb-8 text-slate-900 drop-shadow-[0_0_15px_rgba(255,255,255,0.9)]">
+                樂在學習‧愛在教育
+              </h1>
+              <p className="text-xl lg:text-2xl font-bold max-w-3xl mx-auto leading-relaxed text-slate-800 drop-shadow-[0_0_10px_rgba(255,255,255,0.9)]">
+                瓜山國小114學年度<br className="sm:hidden"/>
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-500 to-orange-600 font-extrabold text-2xl lg:text-3xl">宏將傳媒蒲公英基金會</span><br className="hidden sm:block"/>
+                捐助課後班計畫執行成果報告
+              </p>
+              <div className="mt-12">
+                <a href="#origin" className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-white/90 border border-slate-200 text-slate-800 hover:bg-amber-500 hover:border-amber-500 hover:text-white transition-all duration-300 animate-bounce shadow-md">
+                  <i className="fas fa-arrow-down"></i>
+                </a>
+              </div>
+            </div>
+          </section>
+
+          {/* 計畫源起 (Origin Section) */}
+          <section id="origin" className="py-24 bg-white relative">
+            <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div className="flex flex-col lg:flex-row gap-16 items-center">
+                <div className="lg:w-1/2">
+                  <div className="flex items-center gap-4 mb-8">
+                    <div className="w-14 h-14 bg-amber-100 text-amber-600 rounded-2xl flex items-center justify-center shadow-inner">
+                      <i className="fas fa-hand-holding-heart text-2xl"></i>
+                    </div>
+                    <h2 className="text-4xl font-bold text-slate-800 tracking-tight">計畫源起</h2>
+                  </div>
+                  <div className="prose prose-lg text-slate-600 leading-loose">
+                    <p>
+                      本校屬於偏鄉小校，學生多來自於弱勢家庭。為彌補家庭功能不足，落實文化不利地區學童課業及行為輔導，同時因參與人數少，若依新北市課後照顧服務計費，則出現每人每學期所需要負擔過高，造成家庭壓力與不利學生持續學習的狀況。
+                    </p>
+                    <p className="mt-6 border-l-4 border-amber-400 pl-6 bg-slate-50 py-4 pr-4 rounded-r-lg">
+                      為延續學生課後學習，並從多元化的活動中啟發孩子優勢潛能，我們自學生放學後即開設<strong>課後輔導班</strong>與<strong>課後英語班</strong>，提供完善的學習與照顧，讓愛與教育的種子在偏鄉發芽。
+                    </p>
+                  </div>
+                </div>
+                <div className="lg:w-1/2 w-full">
+                  <div className="relative rounded-3xl overflow-hidden shadow-2xl group">
+                    <img src="https://drive.google.com/thumbnail?id=16bLYS_umMYCT3MqqEAxzlv1VXaqvJKHR&sz=w1000" alt="陪伴孩子們的課後時光" className="w-full h-[400px] object-cover transform group-hover:scale-105 transition-transform duration-700" />
+                    <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-6 z-20">
+                      <p className="text-white/90 text-sm font-medium"><i className="fas fa-camera mr-2"></i>陪伴孩子們的課後時光</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* 實施項目 (Implementation Items Section) */}
+          <section id="items" className="py-24 bg-slate-50 border-y border-slate-200">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div className="text-center mb-16">
+                <span className="text-amber-600 font-bold tracking-wider text-sm uppercase mb-2 block">Core Strategies</span>
+                <h2 className="text-4xl font-bold text-slate-800 mb-6">核心實施項目</h2>
+                <div className="w-24 h-1 bg-amber-400 mx-auto rounded-full mb-6"></div>
+                <p className="text-slate-600 max-w-2xl mx-auto text-lg">針對學生的學習需求與未來發展，我們規劃了四大核心主軸。</p>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                {[
+                  {
+                    icon: "fas fa-book-reader", title: "課業指導與補救", color: "bg-blue-50 text-blue-600", hoverBorder: "hover:border-blue-300",
+                    desc: "提供課業指導、補救教學及補充學習策略，協助學生安頓身心。",
+                    images: [
+                      "https://drive.google.com/thumbnail?id=1q0yU-QiyJ9kaVPQ14FvPlQSmNEsLGeLt&sz=w1200",
+                      "https://drive.google.com/thumbnail?id=119bKBQY6zUZu5gxVRbH85bsWKx6-_KGP&sz=w1200",
+                      "https://drive.google.com/thumbnail?id=1nx_8XaLM1RbiPRmxs5Y0KxoKarNtZLcD&sz=w1200",
+                      "https://drive.google.com/thumbnail?id=1wTAYcQcSIMRePkbwo-YkbhIQFCMh2_wg&sz=w1200"
+                    ]
+                  },
+                  {
+                    icon: "fas fa-palette", title: "多元潛能開發", color: "bg-amber-50 text-amber-600", hoverBorder: "hover:border-amber-300",
+                    desc: "提供多元跨領域課程，增加學生發現興趣的機會，激發內在潛能。",
+                    images: [
+                      "https://drive.google.com/thumbnail?id=1gg9is_CmqGy25fFn5Ex5-jHqlOucOT3n&sz=w1200",
+                      "https://drive.google.com/thumbnail?id=1zR_VJGSiUuqMz0lcJ7H9Liex8V7oYVvx&sz=w1200",
+                      "https://drive.google.com/thumbnail?id=1yaHJ8j6Qd_-XOj4ARO11UMLDQiAST395&sz=w1200",
+                      "https://drive.google.com/thumbnail?id=1xjA84nPzG3Uv1CwN2exl9H7RJyg8dEwh&sz=w1200"
+                    ]
+                  },
+                  {
+                    icon: "fas fa-earth-americas", title: "國際英語培力", color: "bg-emerald-50 text-emerald-600", hoverBorder: "hover:border-emerald-300",
+                    desc: "擴增英文課程時數與情境互動，藉以增廣偏鄉學童的國際文化視野。",
+                    images: [
+                      "https://drive.google.com/thumbnail?id=10GzBJIopvwRBPaFLxkD8pF3kXYTg5Bz6&sz=w1200",
+                      "https://drive.google.com/thumbnail?id=1dxM4UfmPElhfcO6Q_alTVMSSTXiCJ5gd&sz=w1200",
+                      "https://drive.google.com/thumbnail?id=1lwg3FjSnP-BxFAJTFiEVQKnwzqh4mv9Q&sz=w1200",
+                      "https://drive.google.com/thumbnail?id=13MZIFs2Qf6tZj1_DhTMHwW-rfbTRJ4UC&sz=w1200"
+                    ]
+                  },
+                  {
+                    icon: "fas fa-hands-holding-child", title: "專業客製照顧", color: "bg-purple-50 text-purple-600", hoverBorder: "hover:border-purple-300",
+                    desc: "由專業教師進行客製化陪伴，實質降低弱勢家庭的經濟與教養負擔。",
+                    images: [
+                      "https://drive.google.com/thumbnail?id=1U402a0XHo2GNoxbs_TQ2eHbnIRg7V6VU&sz=w1200",
+                      "https://drive.google.com/thumbnail?id=1BE4lbkD5s2suzPrazER1OXBZPFzaKCO-&sz=w1200",
+                      "https://drive.google.com/thumbnail?id=149elhzHs4W3_1y5M0QXBnFp_zInl7-Tf&sz=w1200",
+                      "https://drive.google.com/thumbnail?id=1c9SB4ClQdnMaHncGgPzg1HHJOO_p1NSm&sz=w1200"
+                    ]
+                  }
+                ].map((item, index) => (
+                  <div key={index} onClick={() => item.images ? openModal(item.images) : null} className={`bg-white rounded-3xl p-8 border border-slate-100 shadow-sm transition-all duration-300 transform group relative cursor-pointer hover:shadow-2xl hover:-translate-y-2 ${item.hoverBorder}`}>
+                    <div className={`w-16 h-16 rounded-2xl ${item.color} flex items-center justify-center mb-8 group-hover:scale-110 transition-transform duration-300 shadow-inner`}>
+                      <i className={`${item.icon} text-3xl`}></i>
+                    </div>
+                    <h3 className="text-xl font-bold text-slate-800 mb-4">{item.title}</h3>
+                    <p className="text-slate-500 leading-relaxed text-sm mb-8">{item.desc}</p>
+                    <div className="absolute bottom-6 right-6 text-amber-500 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center gap-2 text-sm font-bold">
+                      查看活動照片 <i className="fas fa-arrow-right"></i>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          {/* 執行策略與成效展現 (Details & Results Section) */}
+          <section id="details" className="py-24 bg-white">
+            <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div className="text-center mb-16">
+                <span className="text-blue-600 font-bold tracking-wider text-sm uppercase mb-2 block">Impact & Results</span>
+                <h2 className="text-4xl font-bold text-slate-800 mb-6">執行策略與成效展現</h2>
+                <div className="w-24 h-1 bg-blue-500 mx-auto rounded-full mb-6"></div>
+                <p className="text-slate-600 max-w-2xl mx-auto text-lg">
+                  透過創新的教學模式與師生共同努力，我們在多個面向取得了令人驕傲的進步，每一分贊助都轉化為孩子成長的養分。
+                </p>
+              </div>
+
+              <div className="mb-20">
+                <div className="flex justify-center mb-10">
+                  <div className="bg-slate-100 p-1.5 rounded-2xl inline-flex shadow-inner">
+                    <button onClick={() => setActiveTab('teaching')} className={`px-8 py-3.5 rounded-xl font-bold text-sm transition-all duration-300 ${activeTab === 'teaching' ? 'bg-white shadow-md text-amber-600' : 'text-slate-500'}`}>課後教學策略</button>
+                    <button onClick={() => setActiveTab('digital')} className={`px-8 py-3.5 rounded-xl font-bold text-sm transition-all duration-300 ${activeTab === 'digital' ? 'bg-white shadow-md text-blue-600' : 'text-slate-500'}`}>數位學習導入</button>
+                  </div>
+                </div>
+
+                <div className="bg-slate-50 rounded-[2.5rem] p-8 md:p-12 border border-slate-100 shadow-xl overflow-hidden">
+                  {activeTab === 'teaching' && (
+                    <div className="flex flex-col md:flex-row items-stretch gap-12 animate-[fadeInUp_0.5s_ease-out]">
+                      {/* 左側強制設定為與照片一致的 400px 高度，並使用彈性排版 */}
+                      <div className="md:w-1/2 flex flex-col h-auto md:h-[400px]">
+                        <div className="mb-6">
+                          <h3 className="text-3xl font-bold text-slate-800 mb-4 flex items-center gap-4"><i className="fas fa-graduation-cap text-amber-500"></i> 多元化課後教學</h3>
+                          <p className="text-slate-600 leading-relaxed">我們結合了多元與數位方式進行，讓學習不再枯燥，滿足不同學生的學習節奏。</p>
+                        </div>
+                        
+                        {/* 透過 flex-1 與 flex-col，讓清單項目自動平均撐開，完美填滿高度 */}
+                        <ul className="bg-white rounded-3xl border border-slate-100 shadow-sm overflow-hidden divide-y divide-slate-100 flex-1 flex flex-col">
+                          {[
+                            { title: "精準課業指導", desc: "通過白天課程活動及學習回饋，針對學生不足部分加強，讓學生產生自信。" },
+                            { title: "針對性補救教學", desc: "對於學習地圖缺失的學生，則以多元方式補強，讓學生能脫胎換骨。" },
+                            { title: "生活化英文指導", desc: "通過日常生活情境對話，讓學生能自然的學習到聽說讀寫，強化英文能力。" }
+                          ].map((item, i) => (
+                            <li key={i} className="flex-1 flex items-center px-6 hover:bg-slate-50 transition-colors">
+                              <div className="flex items-start gap-4">
+                                <i className="fas fa-check-circle text-amber-500 mt-1 text-lg shrink-0"></i>
+                                <div>
+                                  <div className="font-bold text-lg text-slate-800 mb-1">{item.title}</div>
+                                  <div className="text-sm text-slate-600 leading-relaxed">{item.desc}</div>
+                                </div>
+                              </div>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                      {/* 右側照片維持原本 400px 的大小與比例 */}
+                      <div className="md:w-1/2 w-full h-[400px] shrink-0 rounded-3xl overflow-hidden shadow-lg">
+                        <img src="https://drive.google.com/thumbnail?id=1-vfyUhPpgoh51wUe9l_kwBfMLEPcTbQG&sz=w1000" className="w-full h-full object-cover" />
+                      </div>
+                    </div>
+                  )}
+                  {activeTab === 'digital' && (
+                    <div className="flex flex-col md:flex-row-reverse items-stretch gap-12 animate-[fadeInUp_0.5s_ease-out]">
+                      {/* 同步設定數位學習分頁，讓左右對齊一致 */}
+                      <div className="md:w-1/2 flex flex-col h-auto md:h-[400px]">
+                        <div className="mb-6">
+                          <h3 className="text-3xl font-bold text-slate-800 mb-4 flex items-center gap-4"><i className="fas fa-laptop-code text-blue-500"></i> 創新數位學習</h3>
+                          <p className="text-slate-600 leading-relaxed">善用科技工具推動四大目標，讓學生的學習歷程有跡可循。</p>
+                        </div>
+                        {/* 透過 flex-1 與 flex-col，讓清單項目自動平均撐開，完美填滿高度，並與課後教學策略排版一致 */}
+                        <ul className="bg-white rounded-3xl border border-slate-100 shadow-sm overflow-hidden divide-y divide-slate-100 flex-1 flex flex-col">
+                          {[
+                            { title: "教學數位化", desc: "結合課程與數位平台，讓學生學習不中斷。" },
+                            { title: "學習自主化", desc: "強化學生自主學習能力，讓學生適性學習。" },
+                            { title: "評量遊戲化", desc: "透過生活化與遊戲化的方式，讓學習不枯燥。" },
+                            { title: "診斷數據化", desc: "藉平台監控與數據即時分析，提高學習成效。" }
+                          ].map((item, i) => (
+                            <li key={i} className="flex-1 flex items-center px-6 hover:bg-slate-50 transition-colors">
+                              <div className="flex items-start gap-4">
+                                <i className="fas fa-check-circle text-blue-500 mt-1 text-lg shrink-0"></i>
+                                <div>
+                                  <div className="font-bold text-lg text-slate-800 mb-1">{item.title}</div>
+                                  <div className="text-sm text-slate-600 leading-relaxed">{item.desc}</div>
+                                </div>
+                              </div>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                      <div className="md:w-1/2 w-full h-[400px] shrink-0 rounded-3xl overflow-hidden shadow-lg">
+                        <img src="https://drive.google.com/thumbnail?id=1bprIYxn5iawoSftgDqKpfCnqdM3HK9r5&sz=w1000" className="w-full h-full object-cover" />
+                      </div>
+                    </div>
+                  )}
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+                <div onClick={() => openModal(["https://drive.google.com/thumbnail?id=10QW4nbzS9d7__iZOYPnUGzjBBmBqUglR&sz=w1200", "https://drive.google.com/thumbnail?id=1Q-meXhj4igEf3rVxfBosKzyE7kATl22G&sz=w1200", "https://drive.google.com/thumbnail?id=1QzX5l9qBbo8fjxpQOBcBB8MIJToB3t-i&sz=w1200", "https://drive.google.com/thumbnail?id=11BjL2ztCayfJ-qava4MQrvu0jjIwfIVZ&sz=w1200"])} className="bg-white rounded-3xl p-8 border border-slate-100 shadow-md hover:shadow-2xl transition-all cursor-pointer group relative">
+                  <div className="flex items-start gap-5">
+                    <div className="shrink-0 p-4 bg-green-50 text-green-600 rounded-2xl group-hover:scale-110 transition-transform"><i className="fas fa-arrow-trend-up text-3xl"></i></div>
+                    <div>
+                      <h3 className="text-2xl font-bold text-slate-800 mb-3">學習表現躍升</h3>
+                      <p className="text-slate-600 leading-relaxed">透過課後活動觸發學習熱情，驅動內在動機，促使日常表現提升。</p>
+                    </div>
+                  </div>
+                  <div className="absolute bottom-6 right-6 text-amber-500 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center gap-2 text-sm font-bold">
+                    點擊查看活動照片 <i className="fas fa-arrow-right"></i>
+                  </div>
+                </div>
+
+                <div onClick={() => openModal(["https://drive.google.com/thumbnail?id=1K5aT0gOE_V6ZxJyAdVS9MBq6iV01Y7rn&sz=w1200", "https://drive.google.com/thumbnail?id=1eSqHhVzEfEsYXN_wXX_wzr6r7hFRYOL7&sz=w1200", "https://drive.google.com/thumbnail?id=1wQieS1kzfOrC2VjtdmB6JtT0Dylu9WgA&sz=w1200", "https://drive.google.com/thumbnail?id=1XG5TFln6405sblDLAyeeDKIkVaOpYAii&sz=w1200"])} className="bg-white rounded-3xl p-8 border border-slate-100 shadow-md hover:shadow-2xl transition-all cursor-pointer group relative">
+                  <div className="flex items-start gap-5">
+                    <div className="shrink-0 p-4 bg-yellow-50 text-yellow-600 rounded-2xl group-hover:scale-110 transition-transform"><i className="fas fa-trophy text-3xl"></i></div>
+                    <div>
+                      <h3 className="text-2xl font-bold text-slate-800 mb-3">競賽成績亮眼</h3>
+                      <p className="text-slate-600 leading-relaxed">獲得全國或分區獎項肯定，不定時參與報章雜誌投稿，提升自信心與榮譽感。</p>
+                    </div>
+                  </div>
+                  <div className="absolute bottom-6 right-6 text-amber-500 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center gap-2 text-sm font-bold">
+                    點擊查看活動照片 <i className="fas fa-arrow-right"></i>
+                  </div>
+                </div>
+
+                <div onClick={() => openModal(["https://drive.google.com/thumbnail?id=1I-GPKOkUam9sOO4-SwB9tzIgjjJz1ISh&sz=w1200", "https://drive.google.com/thumbnail?id=1JmdfU96p5RQ5PvKRI7k-0tzhFi-7W4Ye&sz=w1200", "https://drive.google.com/thumbnail?id=1kpdKKUGCdNiCaX7AmlJ8nE-RRXcqlZSh&sz=w1200", "https://drive.google.com/thumbnail?id=1OPn8A83fa2otEKJIsCTEuDB1lCt51EQH&sz=w1200"])} className="bg-white rounded-3xl p-8 border border-slate-100 shadow-md hover:shadow-2xl transition-all cursor-pointer group relative">
+                  <div className="flex items-start gap-5">
+                    <div className="shrink-0 p-4 bg-blue-50 text-blue-600 rounded-2xl group-hover:scale-110 transition-transform"><i className="fas fa-chart-line text-3xl"></i></div>
+                    <div>
+                      <h3 className="text-2xl font-bold text-slate-800 mb-3">學業成效實證</h3>
+                      <p className="text-slate-600 leading-relaxed">學力檢測及課業成績多數呈現顯著進步趨勢。</p>
+                    </div>
+                  </div>
+                  <div className="absolute bottom-6 right-6 text-amber-500 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center gap-2 text-sm font-bold">
+                    點擊查看活動照片 <i className="fas fa-arrow-right"></i>
+                  </div>
+                </div>
+
+                <div onClick={openCreativeModal} className="bg-white rounded-3xl p-8 border border-slate-100 shadow-md hover:shadow-2xl transition-all cursor-pointer group relative">
+                  <div className="flex items-start gap-5">
+                    <div className="shrink-0 p-4 bg-purple-50 text-purple-600 rounded-2xl group-hover:scale-110 transition-transform"><i className="fas fa-lightbulb text-3xl"></i></div>
+                    <div>
+                      <h3 className="text-2xl font-bold text-slate-800 mb-3">創意成果展示</h3>
+                      <p className="text-slate-600 leading-relaxed">運用載具與 AI 工具展現無限創造空間。</p>
+                    </div>
+                  </div>
+                  <div className="absolute bottom-6 right-6 text-amber-500 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center gap-2 text-sm font-bold">
+                    點擊查看創意成果 <i className="fas fa-arrow-right"></i>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* 感謝有你 (Appreciation Section) */}
+          <section id="thanks" className="py-24 bg-gradient-to-b from-slate-50 to-amber-50/50 relative overflow-hidden">
+            {/* 裝飾性背景元素 */}
+            <div className="absolute top-20 left-10 w-64 h-64 bg-amber-300/20 rounded-full blur-3xl pointer-events-none"></div>
+            <div className="absolute bottom-20 right-10 w-80 h-80 bg-pink-300/20 rounded-full blur-3xl pointer-events-none"></div>
+            
+            <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+              <div className="text-center mb-16">
+                <span className="text-pink-500 font-bold tracking-wider text-sm uppercase mb-2 block">Appreciation</span>
+                <h2 className="text-4xl font-bold text-slate-800 mb-6 flex items-center justify-center gap-3">
+                  <i className="fas fa-heart text-pink-500 animate-pulse"></i> 感謝有你
+                </h2>
+                <div className="w-24 h-1 bg-pink-400 mx-auto rounded-full mb-6"></div>
+                <p className="text-slate-600 max-w-2xl mx-auto text-lg leading-relaxed">
+                  這段美好的學習旅程，因為有您的支持而更加閃耀。誠摯邀請您觀賞孩子們與團隊精心準備的感謝影片。
+                </p>
+              </div>
+
+              {/* 影片展示區 */}
+              <div className="relative group mx-auto max-w-4xl">
+                {/* 裝飾小圖示 */}
+                <div className="absolute -top-6 -left-6 text-yellow-400 text-5xl transform -rotate-12 animate-bounce" style={{animationDuration: '3s'}}><i className="fas fa-star"></i></div>
+                <div className="absolute -bottom-6 -right-6 text-blue-400 text-5xl transform rotate-12 animate-bounce" style={{animationDuration: '2.5s', animationDelay: '0.5s'}}><i className="fas fa-music"></i></div>
+                
+                {/* 影片容器：加上拍立得質感的白邊與陰影 */}
+                <div className="bg-white p-3 md:p-5 rounded-[2rem] shadow-2xl border border-slate-100 transform transition-transform duration-500 hover:scale-[1.01]">
+                  <div className="relative aspect-video rounded-2xl overflow-hidden bg-slate-100">
+                    <iframe 
+                      src="https://drive.google.com/file/d/1lqhhFmAnZpRVgq_dQb7Ozq49SKvMmgYf/preview" 
+                      className="absolute inset-0 w-full h-full" 
+                      frameBorder="0" 
+                      allow="autoplay; fullscreen"
+                      title="瓜山國小感謝影片"
+                    ></iframe>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* 未來發展 */}
+          <section id="future" className="py-32 bg-slate-900 text-white relative overflow-hidden">
+            <div className="max-w-4xl mx-auto px-4 text-center relative z-10">
+              <div className="w-24 h-24 bg-gradient-to-br from-amber-400 to-orange-500 rounded-3xl flex items-center justify-center mx-auto mb-10"><i className="fas fa-rocket text-5xl text-white"></i></div>
+              <h2 className="text-4xl md:text-5xl font-black mb-8">未來發展與展望</h2>
+              
+              {/* 更新後且充滿誠意與溫度的文案內容 */}
+              <div className="text-lg md:text-xl text-slate-300 leading-loose mb-16 font-medium text-left md:text-justify max-w-3xl mx-auto space-y-6">
+                <p>
+                  「每一粒蒲公英的種子，都蘊涵著改變偏鄉學童命運的力量。深深感謝<span className="text-amber-400 font-bold">宏將傳媒蒲公英基金會</span>的慷慨資助與長情陪伴，因為有您們的愛心灌溉，讓偏鄉的教育不再受限於資源與距離。」
+                </p>
+                <p>
+                  「展望未來，我們承諾將這份溫暖的善意轉化為前進的動力。我們將透過更完善且扎實的<span className="text-amber-400 font-bold">教師專業協助</span>，一步步引導孩子們靈活駕馭<span className="text-amber-400 font-bold">數位載具</span>與創新的 <span className="text-amber-400 font-bold">AI 科技</span>。我們深信，這不僅僅是學習工具的升級，更是為偏鄉孩子打造無邊界舞台的鑰匙，期盼藉此能全面且深度的<span className="text-amber-400 font-bold">提升學生的學習成效與核心素養</span>。」
+                </p>
+                <p className="text-center text-amber-200/80 pt-4">
+                  「願我們持續牽手同行，讓瓜山的孩子們自信展翅，迎向更寬廣的世界！」
+                </p>
+              </div>
+
+              <div className="bg-slate-800/50 p-10 rounded-2xl border border-white/10"><h3 className="text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-amber-300 to-orange-400">宏將傳媒蒲公英基金會</h3><p className="mt-4">感謝您的傾情贊助</p></div>
+            </div>
+          </section>
+
+          <footer className="bg-black text-slate-500 py-12 text-center text-sm">© 114學年度 新北市瓜山國小. All rights reserved.</footer>
+
+          {/* 圖片展示彈出視窗 (Modal) */}
+          {isModalOpen && (
+            <div className="fixed inset-0 z-[110] flex items-center justify-center bg-amber-50/95 backdrop-blur-sm p-4 overflow-y-auto" onClick={closeModal}>
+              {/* 背景活潑裝飾元素 */}
+              <div className="fixed top-10 left-10 text-amber-300 text-5xl md:text-7xl opacity-60 animate-bounce pointer-events-none"><i className="fas fa-star"></i></div>
+              <div className="fixed bottom-20 right-10 text-blue-300 text-5xl md:text-7xl opacity-50 animate-pulse pointer-events-none"><i className="fas fa-shapes"></i></div>
+              <div className="fixed top-1/3 right-12 text-pink-300 text-4xl opacity-60 pointer-events-none transform rotate-12"><i className="fas fa-heart"></i></div>
+              <div className="fixed bottom-1/3 left-12 text-green-300 text-5xl opacity-50 pointer-events-none transform -rotate-12"><i className="fas fa-leaf"></i></div>
+
+              <button onClick={closeModal} className="fixed top-6 right-6 w-12 h-12 flex items-center justify-center rounded-full bg-white shadow-lg text-slate-800 text-2xl z-50 transition-transform hover:scale-110 border-2 border-slate-100"><i className="fas fa-times"></i></button>
+              <div className="relative max-w-5xl w-full bg-white/90 rounded-[2rem] p-8 shadow-2xl border-4 border-white my-auto z-10" onClick={(e) => e.stopPropagation()}>
+                <div className="text-center mb-8">
+                  <div className="inline-block bg-amber-100 text-amber-600 font-bold px-4 py-1.5 rounded-full text-sm mb-3 shadow-sm border border-amber-200">
+                    <i className="fas fa-camera-retro mr-2"></i>Photos
+                  </div>
+                  <h3 className="text-3xl font-black text-slate-800">✨ 精彩活動瞬間 ✨</h3>
+                </div>
+                {/* 根據照片數量動態調整排版，如果是單張照片則置中放大 */}
+                <div className={`grid grid-cols-1 ${modalImages.length > 1 ? 'sm:grid-cols-2' : 'max-w-3xl mx-auto'} gap-8`}>
+                  {modalImages.map((img, idx) => (
+                    <div key={idx} className={`relative bg-white p-3 pb-12 rounded-lg shadow-xl transform transition-all hover:scale-105 hover:z-10 ${modalImages.length > 1 ? (idx % 2 === 0 ? '-rotate-1' : 'rotate-1') : 'rotate-0'}`}>
+                      <div className={`w-full ${modalImages.length > 1 ? 'h-48 md:h-64' : 'h-64 md:h-96'} rounded bg-slate-100 overflow-hidden flex items-center justify-center bg-slate-50`}>
+                        <img 
+                          src={img} 
+                          className="w-full h-full object-contain" 
+                        />
+                      </div>
+                      <div className="absolute bottom-3 left-0 w-full text-center opacity-30"><i className="fas fa-thumbtack"></i></div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* 創意成果展示專屬彈出視窗 (Creative Modal) */}
+          {isCreativeModalOpen && (
+            <div className="fixed inset-0 z-[100] flex items-center justify-center bg-purple-50/95 backdrop-blur-sm p-4 overflow-y-auto" onClick={closeCreativeModal}>
+              {/* 背景活潑裝飾元素 */}
+              <div className="fixed top-10 left-10 text-purple-300 text-5xl md:text-7xl opacity-60 animate-bounce pointer-events-none"><i className="fas fa-star"></i></div>
+              <div className="fixed bottom-20 right-10 text-pink-300 text-5xl md:text-7xl opacity-50 animate-pulse pointer-events-none"><i className="fas fa-music"></i></div>
+              <div className="fixed top-1/4 right-12 text-blue-300 text-4xl opacity-60 pointer-events-none transform rotate-12"><i className="fas fa-paper-plane"></i></div>
+              <div className="fixed bottom-1/4 left-12 text-amber-300 text-5xl opacity-50 pointer-events-none transform -rotate-12"><i className="fas fa-palette"></i></div>
+
+              <button onClick={closeCreativeModal} className="fixed top-6 right-6 w-12 h-12 flex items-center justify-center rounded-full bg-white shadow-lg text-slate-800 text-2xl z-50 transition-transform hover:scale-110 border-2 border-slate-100"><i className="fas fa-times"></i></button>
+              
+              <div className="relative max-w-5xl w-full bg-white/90 rounded-[2rem] p-8 md:p-12 shadow-2xl border-4 border-white my-auto z-10 max-h-[90vh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
+                <div className="text-center mb-10">
+                  <div className="inline-block bg-purple-100 text-purple-600 font-bold px-4 py-1.5 rounded-full text-sm mb-3 shadow-sm border border-purple-200">
+                    <i className="fas fa-laptop-code mr-2"></i>Digital Creations
+                  </div>
+                  <h3 className="text-3xl md:text-4xl font-black text-slate-800">✨ 數位創意成果展示 ✨</h3>
+                </div>
+
+                {/* 專案一：AI 跨域創作 */}
+                <div className="mb-12 bg-slate-50 p-6 md:p-8 rounded-3xl border border-slate-100 shadow-sm">
+                  <h4 className="text-2xl font-bold text-slate-800 mb-6 flex items-center gap-3">
+                    <div className="w-10 h-10 rounded-full bg-pink-100 text-pink-500 flex items-center justify-center"><i className="fas fa-music"></i></div>
+                    國語與音樂的 AI 跨域創作
+                  </h4>
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    {[
+                      { id: 'Kj0A8OQL-3E', title: '跨域創作作品一' },
+                      { id: 'ailrXQ4w1wE', title: '跨域創作作品二' },
+                      { id: 'BsVt-oimVxg', title: '跨域創作作品三' }
+                    ].map(video => (
+                      <a key={video.id} href={`https://www.youtube.com/watch?v=${video.id}`} target="_blank" rel="noreferrer" className="block group relative bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all transform hover:-translate-y-2">
+                        <div className="relative aspect-video">
+                          {/* 自動擷取 YouTube 預設高畫質縮圖 */}
+                          <img src={`https://img.youtube.com/vi/${video.id}/hqdefault.jpg`} alt={video.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                          <div className="absolute inset-0 bg-black/20 group-hover:bg-black/40 transition-colors flex items-center justify-center">
+                            <i className="fab fa-youtube text-6xl text-white/90 group-hover:text-red-500 transition-colors drop-shadow-lg"></i>
+                          </div>
+                        </div>
+                        <div className="p-4 bg-white text-center">
+                          <p className="font-bold text-slate-800 flex items-center justify-center gap-2">
+                            <i className="fas fa-play-circle text-purple-500"></i> 前往 YouTube 觀看
+                          </p>
+                        </div>
+                      </a>
+                    ))}
+                  </div>
+                </div>
+
+                {/* 專案二：畢業旅行宣傳文案 */}
+                <div className="mb-12 bg-slate-50 p-6 md:p-8 rounded-3xl border border-slate-100 shadow-sm">
+                  <h4 className="text-2xl font-bold text-slate-800 mb-6 flex items-center gap-3">
+                    <div className="w-10 h-10 rounded-full bg-blue-100 text-blue-500 flex items-center justify-center"><i className="fas fa-plane-departure"></i></div>
+                    畢業旅行宣傳文案
+                  </h4>
+                  <a href="https://www.canva.com/design/DAG9Cb_Eq-U/NjDvI9aPr7Y7KElR0Z_bvQ/edit" target="_blank" rel="noreferrer" className="block group relative bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all transform hover:-translate-y-1">
+                    <div className="flex flex-col md:flex-row">
+                      <div className="md:w-2/5 relative h-56 md:h-auto overflow-hidden bg-slate-100">
+                        <img src="https://drive.google.com/thumbnail?id=1NMFFkE-jxwiDhbL3Cxtbss0ovWW0_UZs&sz=w800" alt="畢旅宣傳設計" className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end p-5">
+                          <span className="text-white font-medium drop-shadow-md"><i className="fas fa-external-link-alt mr-2"></i>前往 Canva 觀看作品</span>
+                        </div>
+                      </div>
+                      <div className="md:w-3/5 p-8 flex flex-col justify-center">
+                        <div className="mb-4">
+                          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 text-blue-600 text-xs font-bold uppercase tracking-wider border border-blue-100">
+                            <i className="fas fa-pen-nib"></i> Canva Design
+                          </span>
+                        </div>
+                        <h5 className="text-2xl font-black text-slate-800 mb-3 group-hover:text-blue-600 transition-colors">畢旅宣傳設計企劃</h5>
+                        <p className="text-slate-600 mb-6 leading-relaxed">學生們運用所學數位工具，共同企劃、設計出圖文並茂的畢業旅行宣傳海報，展現強大的數位敘事與美編能力，用以募集學習旅程中的資金，並向每一位出資者與旅程相遇者展示所學。</p>
+                        <div className="text-blue-500 font-bold flex items-center gap-2 group-hover:translate-x-2 transition-transform">
+                          前往 Canva 觀看完整作品 <i className="fas fa-arrow-right"></i>
+                        </div>
+                      </div>
+                    </div>
+                  </a>
+                </div>
+
+                {/* 專案三：社區走讀 */}
+                <div className="bg-slate-50 p-6 md:p-8 rounded-3xl border border-slate-100 shadow-sm">
+                  <h4 className="text-2xl font-bold text-slate-800 mb-6 flex items-center gap-3">
+                    <div className="w-10 h-10 rounded-full bg-green-100 text-green-600 flex items-center justify-center"><i className="fas fa-map-marked-alt"></i></div>
+                    社區走讀
+                  </h4>
+                  <div 
+                    onClick={() => openModal(["https://drive.google.com/thumbnail?id=1Hmr8O1gyE_hD1-3tIbRGnjd_xy8z5Xp4&sz=w1200"])}
+                    className="relative bg-white rounded-2xl overflow-hidden shadow-md group cursor-pointer hover:shadow-2xl transition-all transform hover:-translate-y-1"
+                  >
+                    <div className="relative w-full h-64 md:h-[450px] overflow-hidden">
+                      <img src="https://drive.google.com/thumbnail?id=1Hmr8O1gyE_hD1-3tIbRGnjd_xy8z5Xp4&sz=w1200" alt="社區走讀" className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent flex items-end p-6 md:p-8">
+                        <div>
+                          <div className="mb-3">
+                            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-green-500/90 text-white text-xs font-bold uppercase tracking-wider border border-green-400 backdrop-blur-md">
+                              <i className="fas fa-camera"></i> Local Exploration
+                            </span>
+                          </div>
+                          <h5 className="text-2xl md:text-3xl font-black text-white mb-2 drop-shadow-lg">在地文化探索與紀錄</h5>
+                          <p className="text-slate-100 leading-relaxed md:text-lg drop-shadow-md max-w-3xl">學生走出教室，深入走讀在地社區，運用數位工具記錄家鄉的歷史與人文風貌，將所見所聞轉化為生動的數位攝影與文字作品。</p>
+                        </div>
+                      </div>
+                      {/* 右上角放大提示圖示 */}
+                      <div className="absolute top-6 right-6 w-12 h-12 bg-black/50 text-white rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 backdrop-blur-sm">
+                        <i className="fas fa-expand-arrows-alt text-xl"></i>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          )}
+        </div>
+      );
+    };
+
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<App />);
+  </script>
+</body>
+</html>
