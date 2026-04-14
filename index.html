@@ -18,7 +18,7 @@
             sponsor: {
               50: '#fdf8f6',
               100: '#f2e8e5',
-              500: '#d97757', // 企業溫暖橘紅色調
+              500: '#d97757',
               600: '#c25a3a',
             }
           }
@@ -72,11 +72,9 @@
       // --- 照片彈出視窗(Modal)的狀態管理 ---
       const [isModalOpen, setIsModalOpen] = useState(false);
       const [modalImages, setModalImages] = useState([]);
-      const [currentImageIndex, setCurrentImageIndex] = useState(0);
 
       const openModal = (images) => {
         setModalImages(images);
-        setCurrentImageIndex(0);
         setIsModalOpen(true);
         document.body.style.overflow = 'hidden'; // 鎖定背景滾動
       };
@@ -229,7 +227,7 @@
                     icon: "fas fa-book-reader", title: "課業指導與補救", color: "bg-blue-50 text-blue-600", hoverBorder: "hover:border-blue-300",
                     desc: "提供課業指導、補救教學及補充學習策略，協助學生安頓身心。",
                     images: [
-                      "https://drive.google.com/thumbnail?id=1q0yU-QiyJ9kaVPQ14FvPlQSmNEsLGeLt&sz=w1200",
+                      "https://drive.google.com/thumbnail?id=1KR1Lq3fSa-7ppM47eR85-i_cA6h5js6O&sz=w1200",
                       "https://drive.google.com/thumbnail?id=119bKBQY6zUZu5gxVRbH85bsWKx6-_KGP&sz=w1200",
                       "https://drive.google.com/thumbnail?id=1nx_8XaLM1RbiPRmxs5Y0KxoKarNtZLcD&sz=w1200",
                       "https://drive.google.com/thumbnail?id=1wTAYcQcSIMRePkbwo-YkbhIQFCMh2_wg&sz=w1200"
@@ -241,7 +239,7 @@
                     images: [
                       "https://drive.google.com/thumbnail?id=1gg9is_CmqGy25fFn5Ex5-jHqlOucOT3n&sz=w1200",
                       "https://drive.google.com/thumbnail?id=1zR_VJGSiUuqMz0lcJ7H9Liex8V7oYVvx&sz=w1200",
-                      "https://drive.google.com/thumbnail?id=1yaHJ8j6Qd_-XOj4ARO11UMLDQiAST395&sz=w1200",
+                      "https://drive.google.com/thumbnail?id=19k9DdJn6pjfhKMC4zen0Ck4tBfIOyhcP&sz=w1200",
                       "https://drive.google.com/thumbnail?id=1xjA84nPzG3Uv1CwN2exl9H7RJyg8dEwh&sz=w1200"
                     ]
                   },
@@ -260,9 +258,9 @@
                     desc: "由專業教師進行客製化陪伴，實質降低弱勢家庭的經濟與教養負擔。",
                     images: [
                       "https://drive.google.com/thumbnail?id=1U402a0XHo2GNoxbs_TQ2eHbnIRg7V6VU&sz=w1200",
-                      "https://drive.google.com/thumbnail?id=1BE4lbkD5s2suzPrazER1OXBZPFzaKCO-&sz=w1200",
+                      "https://drive.google.com/thumbnail?id=1DVDCvQ_cSmPLqWOQqA1zIhaALh6F-CQJ&sz=w1200",
                       "https://drive.google.com/thumbnail?id=149elhzHs4W3_1y5M0QXBnFp_zInl7-Tf&sz=w1200",
-                      "https://drive.google.com/thumbnail?id=1c9SB4ClQdnMaHncGgPzg1HHJOO_p1NSm&sz=w1200"
+                      "https://drive.google.com/thumbnail?id=19GJhHIQYc2pXqxW1x2gn89hQZpLMLvhw&sz=w1200"
                     ]
                   }
                 ].map((item, index) => (
@@ -373,7 +371,16 @@
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
-                <div onClick={() => openModal(["https://drive.google.com/thumbnail?id=10QW4nbzS9d7__iZOYPnUGzjBBmBqUglR&sz=w1200", "https://drive.google.com/thumbnail?id=1Q-meXhj4igEf3rVxfBosKzyE7kATl22G&sz=w1200", "https://drive.google.com/thumbnail?id=1QzX5l9qBbo8fjxpQOBcBB8MIJToB3t-i&sz=w1200", "https://drive.google.com/thumbnail?id=11BjL2ztCayfJ-qava4MQrvu0jjIwfIVZ&sz=w1200"])} className="bg-white rounded-3xl p-8 border border-slate-100 shadow-md hover:shadow-2xl transition-all cursor-pointer group relative">
+                <div onClick={() => openModal([
+                  "https://drive.google.com/thumbnail?id=1qCgz1g-BEKXrOK7VGrhEyL6R89wi-kQm&sz=w1200",
+                  "https://drive.google.com/thumbnail?id=1-bW3S5GvuiYIZabZQ4-u3MpRECKzPcMZ&sz=w1200",
+                  "https://drive.google.com/thumbnail?id=1Md3oU6rRoaL2WM9Hb8OR0dMak_xJCFix&sz=w1200",
+                  "https://drive.google.com/thumbnail?id=1vQxEWxPBM_pM-KUUL8nptXkk86zYRYdg&sz=w1200",
+                  "https://drive.google.com/thumbnail?id=1t9yioqQCWtBJIFwZZq38MLljy0Z67pfG&sz=w1200",
+                  "https://drive.google.com/thumbnail?id=1kfxz82b9GhPan-lDCsVMxsMRAVGd8qGr&sz=w1200",
+                  { src: "https://drive.google.com/thumbnail?id=1GCvhqRU-SSdTaWUaV4Vd61t8HtjTfCJ7&sz=w1200", caption: "日本溫泉津線上交流活動" },
+                  { src: "https://drive.google.com/thumbnail?id=176D6LL2ho5cC7jCyETsvv-AQfh18fmMY&sz=w1200", caption: "草仔粿的多元宇宙活動展示" }
+                ])} className="bg-white rounded-3xl p-8 border border-slate-100 shadow-md hover:shadow-2xl transition-all cursor-pointer group relative">
                   <div className="flex items-start gap-5">
                     <div className="shrink-0 p-4 bg-green-50 text-green-600 rounded-2xl group-hover:scale-110 transition-transform"><i className="fas fa-arrow-trend-up text-3xl"></i></div>
                     <div>
@@ -386,12 +393,17 @@
                   </div>
                 </div>
 
-                <div onClick={() => openModal(["https://drive.google.com/thumbnail?id=1K5aT0gOE_V6ZxJyAdVS9MBq6iV01Y7rn&sz=w1200", "https://drive.google.com/thumbnail?id=1eSqHhVzEfEsYXN_wXX_wzr6r7hFRYOL7&sz=w1200", "https://drive.google.com/thumbnail?id=1wQieS1kzfOrC2VjtdmB6JtT0Dylu9WgA&sz=w1200", "https://drive.google.com/thumbnail?id=1XG5TFln6405sblDLAyeeDKIkVaOpYAii&sz=w1200"])} className="bg-white rounded-3xl p-8 border border-slate-100 shadow-md hover:shadow-2xl transition-all cursor-pointer group relative">
+                <div onClick={() => openModal([
+                  { src: "https://drive.google.com/thumbnail?id=1K5aT0gOE_V6ZxJyAdVS9MBq6iV01Y7rn&sz=w1200", caption: "均一數位學習平台星空挑戰賽全國第二名" },
+                  { src: "https://drive.google.com/thumbnail?id=1eSqHhVzEfEsYXN_wXX_wzr6r7hFRYOL7&sz=w1200", caption: "均一數位學習平台星空挑戰賽北區第十五名" },
+                  { src: "https://drive.google.com/thumbnail?id=1wQieS1kzfOrC2VjtdmB6JtT0Dylu9WgA&sz=w1200", caption: "瑞芳區田徑對抗賽壘球擲遠第二名" },
+                  { src: "https://drive.google.com/thumbnail?id=1BlxYDW7ike3i_zXPtqAsKYq0lEL3ray4&sz=w1200", caption: "草仔粿的多元宇宙創意獲獎" }
+                ])} className="bg-white rounded-3xl p-8 border border-slate-100 shadow-md hover:shadow-2xl transition-all cursor-pointer group relative">
                   <div className="flex items-start gap-5">
                     <div className="shrink-0 p-4 bg-yellow-50 text-yellow-600 rounded-2xl group-hover:scale-110 transition-transform"><i className="fas fa-trophy text-3xl"></i></div>
                     <div>
                       <h3 className="text-2xl font-bold text-slate-800 mb-3">競賽成績亮眼</h3>
-                      <p className="text-slate-600 leading-relaxed">獲得全國或分區獎項肯定，不定時參與報章雜誌投稿，提升自信心與榮譽感。</p>
+                      <p className="text-slate-600 leading-relaxed">獲得全國或分區獎項肯定，不定時參與各項多元賽事，提升學生自信心與榮譽感。</p>
                     </div>
                   </div>
                   <div className="absolute bottom-6 right-6 text-amber-500 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center gap-2 text-sm font-bold">
@@ -399,7 +411,12 @@
                   </div>
                 </div>
 
-                <div onClick={() => openModal(["https://drive.google.com/thumbnail?id=1I-GPKOkUam9sOO4-SwB9tzIgjjJz1ISh&sz=w1200", "https://drive.google.com/thumbnail?id=1JmdfU96p5RQ5PvKRI7k-0tzhFi-7W4Ye&sz=w1200", "https://drive.google.com/thumbnail?id=1kpdKKUGCdNiCaX7AmlJ8nE-RRXcqlZSh&sz=w1200", "https://drive.google.com/thumbnail?id=1OPn8A83fa2otEKJIsCTEuDB1lCt51EQH&sz=w1200"])} className="bg-white rounded-3xl p-8 border border-slate-100 shadow-md hover:shadow-2xl transition-all cursor-pointer group relative">
+                <div onClick={() => openModal([
+                  { src: "https://drive.google.com/thumbnail?id=1I-GPKOkUam9sOO4-SwB9tzIgjjJz1ISh&sz=w1200", caption: "學生成績經課業指導後均呈現進步" },
+                  { src: "https://drive.google.com/thumbnail?id=1JmdfU96p5RQ5PvKRI7k-0tzhFi-7W4Ye&sz=w1200", caption: "弱勢學生成績藉課後加強進步良多" },
+                  { src: "https://drive.google.com/thumbnail?id=1kpdKKUGCdNiCaX7AmlJ8nE-RRXcqlZSh&sz=w1200", caption: "閱讀理解經課後加強逐步提升" },
+                  { src: "https://drive.google.com/thumbnail?id=1OPn8A83fa2otEKJIsCTEuDB1lCt51EQH&sz=w1200", caption: "課後均一數位平台學習質與量均呈上升趨勢" }
+                ])} className="bg-white rounded-3xl p-8 border border-slate-100 shadow-md hover:shadow-2xl transition-all cursor-pointer group relative">
                   <div className="flex items-start gap-5">
                     <div className="shrink-0 p-4 bg-blue-50 text-blue-600 rounded-2xl group-hover:scale-110 transition-transform"><i className="fas fa-chart-line text-3xl"></i></div>
                     <div>
@@ -430,7 +447,6 @@
 
           {/* 感謝有你 (Appreciation Section) */}
           <section id="thanks" className="py-24 bg-gradient-to-b from-slate-50 to-amber-50/50 relative overflow-hidden">
-            {/* 裝飾性背景元素 */}
             <div className="absolute top-20 left-10 w-64 h-64 bg-amber-300/20 rounded-full blur-3xl pointer-events-none"></div>
             <div className="absolute bottom-20 right-10 w-80 h-80 bg-pink-300/20 rounded-full blur-3xl pointer-events-none"></div>
             
@@ -448,11 +464,9 @@
 
               {/* 影片展示區 */}
               <div className="relative group mx-auto max-w-4xl">
-                {/* 裝飾小圖示 */}
                 <div className="absolute -top-6 -left-6 text-yellow-400 text-5xl transform -rotate-12 animate-bounce" style={{animationDuration: '3s'}}><i className="fas fa-star"></i></div>
                 <div className="absolute -bottom-6 -right-6 text-blue-400 text-5xl transform rotate-12 animate-bounce" style={{animationDuration: '2.5s', animationDelay: '0.5s'}}><i className="fas fa-music"></i></div>
                 
-                {/* 影片容器：加上拍立得質感的白邊與陰影 */}
                 <div className="bg-white p-3 md:p-5 rounded-[2rem] shadow-2xl border border-slate-100 transform transition-transform duration-500 hover:scale-[1.01]">
                   <div className="relative aspect-video rounded-2xl overflow-hidden bg-slate-100">
                     <iframe 
@@ -474,7 +488,6 @@
               <div className="w-24 h-24 bg-gradient-to-br from-amber-400 to-orange-500 rounded-3xl flex items-center justify-center mx-auto mb-10"><i className="fas fa-rocket text-5xl text-white"></i></div>
               <h2 className="text-4xl md:text-5xl font-black mb-8">未來發展與展望</h2>
               
-              {/* 更新後且充滿誠意與溫度的文案內容 */}
               <div className="text-lg md:text-xl text-slate-300 leading-loose mb-16 font-medium text-left md:text-justify max-w-3xl mx-auto space-y-6">
                 <p>
                   「每一粒蒲公英的種子，都蘊涵著改變偏鄉學童命運的力量。深深感謝<span className="text-amber-400 font-bold">宏將傳媒蒲公英基金會</span>的慷慨資助與長情陪伴，因為有您們的愛心灌溉，讓偏鄉的教育不再受限於資源與距離。」
@@ -496,7 +509,6 @@
           {/* 圖片展示彈出視窗 (Modal) */}
           {isModalOpen && (
             <div className="fixed inset-0 z-[110] flex items-center justify-center bg-amber-50/95 backdrop-blur-sm p-4 overflow-y-auto" onClick={closeModal}>
-              {/* 背景活潑裝飾元素 */}
               <div className="fixed top-10 left-10 text-amber-300 text-5xl md:text-7xl opacity-60 animate-bounce pointer-events-none"><i className="fas fa-star"></i></div>
               <div className="fixed bottom-20 right-10 text-blue-300 text-5xl md:text-7xl opacity-50 animate-pulse pointer-events-none"><i className="fas fa-shapes"></i></div>
               <div className="fixed top-1/3 right-12 text-pink-300 text-4xl opacity-60 pointer-events-none transform rotate-12"><i className="fas fa-heart"></i></div>
@@ -510,19 +522,37 @@
                   </div>
                   <h3 className="text-3xl font-black text-slate-800">✨ 精彩活動瞬間 ✨</h3>
                 </div>
-                {/* 根據照片數量動態調整排版，如果是單張照片則置中放大 */}
-                <div className={`grid grid-cols-1 ${modalImages.length > 1 ? 'sm:grid-cols-2' : 'max-w-3xl mx-auto'} gap-8`}>
-                  {modalImages.map((img, idx) => (
-                    <div key={idx} className={`relative bg-white p-3 pb-12 rounded-lg shadow-xl transform transition-all hover:scale-105 hover:z-10 ${modalImages.length > 1 ? (idx % 2 === 0 ? '-rotate-1' : 'rotate-1') : 'rotate-0'}`}>
-                      <div className={`w-full ${modalImages.length > 1 ? 'h-48 md:h-64' : 'h-64 md:h-96'} rounded bg-slate-100 overflow-hidden flex items-center justify-center bg-slate-50`}>
-                        <img 
-                          src={img} 
-                          className="w-full h-full object-contain" 
-                        />
+                {/* 根據照片數量動態調整排版，6張或8張時呈現對齊配置 */}
+                <div className={`grid gap-8 ${
+                  (modalImages.length === 6 || modalImages.length === 8)
+                    ? 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-4' 
+                    : (modalImages.length > 1 ? 'grid-cols-1 sm:grid-cols-2' : 'max-w-3xl mx-auto')
+                }`}>
+                  {modalImages.map((imgItem, idx) => {
+                    const imgSrc = typeof imgItem === 'string' ? imgItem : imgItem.src;
+                    const imgCaption = typeof imgItem === 'string' ? null : imgItem.caption;
+                    
+                    // 針對 6 或 8 張照片的特殊排版：讓第二排和第三排的兩張各佔兩格寬度，精準對齊上方邊界
+                    const spanClass = ((modalImages.length === 6 || modalImages.length === 8) && idx >= 4) ? 'lg:col-span-2' : '';
+
+                    return (
+                      <div key={idx} className={`relative bg-white p-3 rounded-lg shadow-xl transform transition-all hover:scale-105 hover:z-10 flex flex-col ${modalImages.length > 1 ? (idx % 2 === 0 ? '-rotate-1' : 'rotate-1') : 'rotate-0'} ${spanClass}`}>
+                        <div className={`w-full ${(modalImages.length === 6 || modalImages.length === 8) ? 'h-40 md:h-48' : (modalImages.length > 1 ? 'h-48 md:h-64' : 'h-64 md:h-96')} rounded bg-slate-100 overflow-hidden flex items-center justify-center bg-slate-50`}>
+                          <img 
+                            src={imgSrc} 
+                            className="w-full h-full object-contain" 
+                          />
+                        </div>
+                        <div className="mt-3 min-h-[1.5rem] flex items-center justify-center text-center px-1">
+                          {imgCaption ? (
+                            <span className="text-slate-700 font-bold text-sm md:text-base border-b-2 border-amber-300 pb-0.5 inline-block leading-snug">{imgCaption}</span>
+                          ) : (
+                            <i className="fas fa-thumbtack opacity-30 text-slate-400"></i>
+                          )}
+                        </div>
                       </div>
-                      <div className="absolute bottom-3 left-0 w-full text-center opacity-30"><i className="fas fa-thumbtack"></i></div>
-                    </div>
-                  ))}
+                    );
+                  })}
                 </div>
               </div>
             </div>
@@ -531,7 +561,6 @@
           {/* 創意成果展示專屬彈出視窗 (Creative Modal) */}
           {isCreativeModalOpen && (
             <div className="fixed inset-0 z-[100] flex items-center justify-center bg-purple-50/95 backdrop-blur-sm p-4 overflow-y-auto" onClick={closeCreativeModal}>
-              {/* 背景活潑裝飾元素 */}
               <div className="fixed top-10 left-10 text-purple-300 text-5xl md:text-7xl opacity-60 animate-bounce pointer-events-none"><i className="fas fa-star"></i></div>
               <div className="fixed bottom-20 right-10 text-pink-300 text-5xl md:text-7xl opacity-50 animate-pulse pointer-events-none"><i className="fas fa-music"></i></div>
               <div className="fixed top-1/4 right-12 text-blue-300 text-4xl opacity-60 pointer-events-none transform rotate-12"><i className="fas fa-paper-plane"></i></div>
@@ -561,7 +590,6 @@
                     ].map(video => (
                       <a key={video.id} href={`https://www.youtube.com/watch?v=${video.id}`} target="_blank" rel="noreferrer" className="block group relative bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all transform hover:-translate-y-2">
                         <div className="relative aspect-video">
-                          {/* 自動擷取 YouTube 預設高畫質縮圖 */}
                           <img src={`https://img.youtube.com/vi/${video.id}/hqdefault.jpg`} alt={video.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                           <div className="absolute inset-0 bg-black/20 group-hover:bg-black/40 transition-colors flex items-center justify-center">
                             <i className="fab fa-youtube text-6xl text-white/90 group-hover:text-red-500 transition-colors drop-shadow-lg"></i>
@@ -614,7 +642,7 @@
                     社區走讀
                   </h4>
                   <div 
-                    onClick={() => openModal(["https://drive.google.com/thumbnail?id=1Hmr8O1gyE_hD1-3tIbRGnjd_xy8z5Xp4&sz=w1200"])}
+                    onClick={() => openModal(["https://drive.google.com/thumbnail?id=1Hmr8O1gyE_hD1-3tIbRGnjd_xy8z5Xp4&sz=w1200", "https://drive.google.com/thumbnail?id=1Hsy7KHOBWncLbteBecKib_AB6VtL6JYb&sz=w1200"])}
                     className="relative bg-white rounded-2xl overflow-hidden shadow-md group cursor-pointer hover:shadow-2xl transition-all transform hover:-translate-y-1"
                   >
                     <div className="relative w-full h-64 md:h-[450px] overflow-hidden">
